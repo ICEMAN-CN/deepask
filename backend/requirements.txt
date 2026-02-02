@@ -12,7 +12,7 @@ psycopg2-binary==2.9.9
 pgvector==0.2.4
 redis==5.0.1
 
-# RAG & LLM (Phase 2 & 3)
+# RAG & LLM
 langchain==0.1.10
 langchain-community==0.0.20
 langchain-openai==0.0.5
@@ -21,13 +21,13 @@ pypdf2==3.17.4
 python-docx==0.8.11
 csv
 
-# Task Queue (Phase 4 - Stub)
-celery==5.3.4
-
-# SSE & Streaming (Phase 3)
+# SSE & Streaming
 sse-starlette==0.13.1
 httpx==0.24.0
 aiosmtlib==0.1.0
+
+# Task Queue (Phase 4 - Stub)
+celery==5.3.4
 
 # Utilities
 python-multipart==0.0.6
