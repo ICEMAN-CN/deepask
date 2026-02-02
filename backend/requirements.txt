@@ -1,3 +1,5 @@
+# Phase 2: Data Ingestion & Parsing - Dependencies
+
 # FastAPI & Server
 fastapi==0.109.0
 uvicorn[standard]==0.27.0
@@ -15,8 +17,9 @@ langchain==0.1.10
 langchain-community==0.0.20
 langchain-openai==0.0.5
 unstructured==0.11.0
-pypdf==3.17.4
+pypdf2==3.17.4
 python-docx==0.8.11
+csv
 
 # Task Queue
 celery==5.3.4
