@@ -21,8 +21,13 @@ pypdf2==3.17.4
 python-docx==0.8.11
 csv
 
-# Task Queue (Phase 4)
+# Task Queue (Phase 4 - Stub)
 celery==5.3.4
+
+# SSE & Streaming (Phase 3)
+sse-starlette==0.13.1
+httpx==0.24.0
+aiosmtlib==0.1.0
 
 # Utilities
 python-multipart==0.0.6
