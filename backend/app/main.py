@@ -1,12 +1,21 @@
 """
 DeepAsk Backend Entry Point
-FastAPI application with health check and RAG endpoints.
+FastAPI application with health check, RAG endpoints and data ingestion.
 """
 from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi import UploadFile
 from app.config import settings
 from app.database import engine, Base, get_db
 from sqlalchemy.orm import Session
+
+# Import Services
+from app.adapters.local_adapter import LocalAdapter
+from app.core.memory import MemoryManager
+from app.core.cache import CacheLayer
+
+# Import API Routers
+from app.api.v1 import chat
 
 # Create all tables
 Base.metadata.create_all(bind=engine)
@@ -46,23 +55,41 @@ def list_tenants(db: Session = Depends(get_db)):
 
 
 @app.post("/api/v1/ingest/file")
-async def ingest_file(file: UploadFile, tenant_id: str, source_type: str, db: Session = Depends(get_db)):
+async def ingest_file(
+    file: UploadFile,
+    tenant_id: str,
+    source_type: str,
+    db: Session = Depends(get_db)
+):
     """
     Endpoint to upload and ingest a file.
     Supports PDF, DOCX, TXT.
     """
-    # Implementation in Phase 2
-    pass
+    try:
+        # Initialize Ingestion Service
+        from app.services.ingestion import IngestionManager
+        from app.core.cache import CacheLayer
+        
+        cache = CacheLayer(settings.REDIS_URL)
+        manager = IngestionManager(db)
+        
+        # Process file
+        result = await manager.process_document(
+            file_path=file.file,
+            file_type=file.filename,
+            tenant_id=tenant_id
+        )
+        
+        return result
+    except Exception as e:
+        status.HTTPException(
+            status_code=500,
+            detail=f"Ingestion failed: {str(e)}"
+        )
 
 
-@app.post("/api/v1/chat")
-async def chat_endpoint(request: ChatRequest, db: Session = Depends(get_db)):
-    """
-    Core RAG Chat Endpoint.
-    Accepts query, tenant context, and returns answer with citations.
-    """
-    # Implementation in Phase 3
-    pass
+# Include RAG Chat Router
+app.include_router(chat.router)
 
 
 if __name__ == "__main__":

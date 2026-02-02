@@ -1,4 +1,4 @@
-# Phase 2: Data Ingestion & Parsing - Dependencies
+# DeepAsk Backend - All Dependencies
 
 # FastAPI & Server
 fastapi==0.109.0
@@ -12,7 +12,7 @@ psycopg2-binary==2.9.9
 pgvector==0.2.4
 redis==5.0.1
 
-# RAG & LLM
+# RAG & LLM (Phase 2 & 3)
 langchain==0.1.10
 langchain-community==0.0.20
 langchain-openai==0.0.5
@@ -21,7 +21,7 @@ pypdf2==3.17.4
 python-docx==0.8.11
 csv
 
-# Task Queue
+# Task Queue (Phase 4)
 celery==5.3.4
 
 # Utilities
